@@ -175,12 +175,71 @@ function setupImageFallbacks() {
   });
 }
 
+
+
+// A light coffee-themed particle trail that appears while the visitor scrolls.
+function setupCoffeeScrollTrail() {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const layer = document.createElement("div");
+  layer.className = "coffee-scroll-trail";
+  layer.setAttribute("aria-hidden", "true");
+  document.body.appendChild(layer);
+
+  let lastY = window.scrollY;
+  let lastSpawn = 0;
+  let active = 0;
+  const beanImage = "assets/wayan-bean-cursor.png";
+
+  const spawn = (x, y, direction) => {
+    if (active >= 12) return;
+    active++;
+    const bean = document.createElement("img");
+    bean.className = "coffee-scroll-bean";
+    bean.src = beanImage;
+    bean.alt = "";
+    const size = 19 + Math.random() * 17;
+    bean.style.width = `${size}px`;
+    bean.style.left = `${Math.max(8, Math.min(window.innerWidth - size - 8, x))}px`;
+    bean.style.top = `${Math.max(45, Math.min(window.innerHeight - 45, y))}px`;
+    bean.style.setProperty("--bean-drift", `${(Math.random() - .5) * 105}px`);
+    bean.style.setProperty("--bean-rise", `${-direction * (38 + Math.random() * 55)}px`);
+    bean.style.setProperty("--bean-rotate", `${(Math.random() - .5) * 95}deg`);
+    layer.appendChild(bean);
+    bean.addEventListener("animationend", () => { bean.remove(); active--; }, { once: true });
+
+    const smoke = document.createElement("span");
+    smoke.className = "coffee-scroll-smoke";
+    smoke.style.left = `${Math.max(0, Math.min(window.innerWidth - 30, x + (Math.random() - .5) * 34))}px`;
+    smoke.style.top = `${Math.max(55, Math.min(window.innerHeight - 40, y + 12))}px`;
+    smoke.style.setProperty("--smoke-drift", `${(Math.random() - .5) * 85}px`);
+    layer.appendChild(smoke);
+    smoke.addEventListener("animationend", () => smoke.remove(), { once: true });
+  };
+
+  window.addEventListener("scroll", () => {
+    const now = performance.now();
+    const y = window.scrollY;
+    const delta = y - lastY;
+    lastY = y;
+    if (Math.abs(delta) < 9 || now - lastSpawn < 75) return;
+    lastSpawn = now;
+    const direction = delta > 0 ? 1 : -1;
+    const x = 24 + Math.random() * Math.max(1, window.innerWidth - 48);
+    const yPos = 90 + Math.random() * Math.max(1, window.innerHeight - 180);
+    spawn(x, yPos, direction);
+    if (Math.abs(delta) > 34 && Math.random() > .42) {
+      spawn(x + (Math.random() - .5) * 125, yPos + (Math.random() - .5) * 95, direction);
+    }
+  }, { passive: true });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   renderProducts();
   setupMobileNavigation();
   setupContactForm();
   setupScrollEffects();
   setupImageFallbacks();
+  setupCoffeeScrollTrail();
 
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
