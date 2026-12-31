@@ -17,7 +17,7 @@
 .service-card{transition:transform .35s ease,background .35s ease}
 .service-card:hover{transform:translateY(-5px)}
 .product-image{background:linear-gradient(135deg,#4a2d1c,#1d120c)}
-.product-image.image-unavailable:after{content:"WAYAN BEAN";position:absolute;inset:0;display:grid;place-items:center;color:#d4b17c;font:600 19px "Playfair Display",serif;letter-spacing:.18em}
+.product-image.image-unavailable:after{content:"WAYAN BEAN";position:absolute;inset:0;display:grid;place-items:center;color:#d4b17c;font:600 10px "Playfair Display",serif;letter-spacing:.18em}
 .back-to-top{display:inline-flex;align-items:center;gap:9px;color:#8b6238;font-weight:700;transition:transform .2s ease}
 .back-to-top:hover{transform:translateY(-3px)}
 .floating-whatsapp{position:fixed;right:25px;bottom:24px;z-index:30;display:flex;align-items:center;gap:12px;background:transparent;box-shadow:none;width:auto;height:auto;border-radius:0}
