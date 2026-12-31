@@ -54,3 +54,279 @@
 .coffee-whatsapp-button{width:auto;min-width:245px;text-align:center;display:inline-flex;justify-content:center;align-items:center;gap:12px;padding:17px 22px;text-decoration:none}
 .coffee-whatsapp-button:hover{background:#9b6d3b}
 @media(max-width:680px){.coffee-whatsapp-cta{margin-top:30px;padding:24px 20px;align-items:flex-start;flex-direction:column}.coffee-whatsapp-cta h3{font-size:27px}.coffee-whatsapp-button{width:100%;min-width:0;font-size:9px;padding:16px 12px}}
+
+
+/* Wayan Bean — premium mixed-colour animated navigation */
+.site-header{
+  background:linear-gradient(110deg,rgba(255,250,241,.97),rgba(246,235,216,.96) 48%,rgba(235,224,205,.97));
+  border-bottom:1px solid rgba(123,78,39,.2);
+  box-shadow:0 8px 28px rgba(49,28,13,.07);
+}
+.site-header:after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;
+  background:linear-gradient(90deg,#315b36,#c58b43,#7d3d22,#d5b56c,#315b36);
+  background-size:220% 100%;animation:beanNavGlow 8s linear infinite;
+}
+@keyframes beanNavGlow{to{background-position:220% 0}}
+.main-nav{gap:clamp(15px,2.5vw,38px)}
+.main-nav>a:not(.nav-cta){
+  padding:13px 2px;color:#49301f;transition:color .3s,transform .3s;
+}
+.main-nav>a:not(.nav-cta):before{
+  content:"";position:absolute;left:50%;right:50%;bottom:2px;height:3px;border-radius:9px;
+  background:linear-gradient(90deg,#356b3d,#c58b43,#8b4b2c);
+  transition:left .35s cubic-bezier(.2,.8,.2,1),right .35s cubic-bezier(.2,.8,.2,1);
+}
+.main-nav>a:not(.nav-cta):after{display:none}
+.main-nav>a:not(.nav-cta):hover,.main-nav>a:not(.nav-cta).active{
+  color:#8a4a25;transform:translateY(-2px)
+}
+.main-nav>a:not(.nav-cta):hover:before,.main-nav>a:not(.nav-cta).active:before{left:0;right:0}
+.nav-cta{
+  position:relative;overflow:hidden;border:0!important;border-radius:3px;
+  color:#fff!important;background:linear-gradient(115deg,#315b36,#8a542e 52%,#c28b45);
+  background-size:200% 100%;box-shadow:0 7px 18px rgba(89,55,27,.2);
+  transition:background-position .45s,transform .3s,box-shadow .3s!important;
+}
+.nav-cta:hover{background-position:100% 0;transform:translateY(-3px);box-shadow:0 11px 24px rgba(89,55,27,.28)}
+.nav-cta:before{content:"";position:absolute;top:-60%;left:-35%;width:25%;height:220%;background:rgba(255,255,255,.22);transform:rotate(25deg);transition:left .55s}
+.nav-cta:hover:before{left:120%}
+.menu-toggle{
+  width:46px;height:44px;padding:10px;border:1px solid rgba(120,77,39,.25);
+  border-radius:9px;background:linear-gradient(135deg,#fff8eb,#ead8bb);
+  box-shadow:0 5px 15px rgba(55,33,16,.1);cursor:pointer;z-index:25;
+}
+.menu-toggle span{display:block;width:23px;height:2px;margin:5px auto;background:linear-gradient(90deg,#315b36,#9b5b2c);border-radius:4px;transition:transform .3s,opacity .2s}
+.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0;transform:translateX(8px)}
+.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:900px){
+ .menu-toggle{display:block}
+ .main-nav{
+   position:absolute;top:calc(100% + 9px);right:5%;left:5%;display:flex;flex-direction:column;
+   align-items:stretch;gap:5px;padding:15px;border:1px solid rgba(151,103,55,.24);
+   border-radius:16px;background:linear-gradient(145deg,rgba(255,250,240,.99),rgba(235,222,199,.99) 55%,rgba(225,232,213,.99));
+   box-shadow:0 20px 45px rgba(35,20,10,.2);backdrop-filter:blur(18px);
+   opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-12px) scale(.98);
+   transform-origin:top right;transition:opacity .28s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility .28s;
+ }
+ .main-nav.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+ .main-nav>a:not(.nav-cta){padding:15px 17px;border-radius:9px;font-size:12px;letter-spacing:.13em}
+ .main-nav>a:not(.nav-cta):hover,.main-nav>a:not(.nav-cta).active{
+   background:linear-gradient(90deg,rgba(49,91,54,.12),rgba(197,139,67,.13),rgba(125,61,34,.1));
+   transform:translateX(5px)
+ }
+ .main-nav>a:not(.nav-cta):before{left:12px;right:auto;bottom:7px;width:0;height:2px}
+ .main-nav>a:not(.nav-cta):hover:before,.main-nav>a:not(.nav-cta).active:before{left:12px;right:auto;width:36px}
+ .main-nav .nav-cta{margin-top:6px;text-align:center;padding:16px 18px;border-radius:9px}
+}
+@media(max-width:680px){
+ .site-header{height:78px;padding:0 5%}
+ .brand img{width:138px;height:72px}
+}
+
+
+/* Richer Wayan Bean colour story — warm ivory, espresso, sage and copper */
+:root{
+ --wb-espresso:#21130d;--wb-cocoa:#4b2818;--wb-copper:#b96f3c;
+ --wb-gold:#d7aa67;--wb-sage:#dce5d2;--wb-cream:#fbf5e9;
+}
+body{background:#fbf6ec;color:#2c1b12}
+.intro-section{
+ background:
+ radial-gradient(ellipse at 8% 12%,rgba(211,174,112,.20),transparent 35%),
+ radial-gradient(ellipse at 92% 82%,rgba(115,145,103,.14),transparent 32%),
+ linear-gradient(135deg,#fffaf1 0%,#f4ead9 52%,#f8f2e8 100%);
+}
+.products-section{
+ background:
+ radial-gradient(ellipse at 88% 10%,rgba(181,143,87,.18),transparent 32%),
+ linear-gradient(135deg,#e5eadf 0%,#f4eadb 48%,#ead9c4 100%);
+}
+.product-card{
+ background:linear-gradient(155deg,#fffdf8 0%,#f6eee1 100%);
+ border:1px solid rgba(112,75,43,.13);
+ box-shadow:0 12px 32px rgba(55,33,17,.07);
+}
+.product-card:hover{box-shadow:0 20px 42px rgba(55,33,17,.15)}
+.contact-section{
+ background:
+ radial-gradient(ellipse at 0% 100%,rgba(181,126,71,.16),transparent 38%),
+ radial-gradient(ellipse at 100% 0%,rgba(115,145,103,.16),transparent 34%),
+ linear-gradient(135deg,#fffaf1,#f0e5d4 60%,#e6eadf);
+}
+.quote-band{
+ background:
+ radial-gradient(ellipse at 50% 0%,rgba(174,103,51,.34),transparent 48%),
+ radial-gradient(ellipse at 90% 100%,rgba(68,104,61,.22),transparent 38%),
+ linear-gradient(125deg,#1b100b 0%,#402115 48%,#263323 100%);
+}
+.coffee-whatsapp-cta{
+ background:linear-gradient(110deg,#e6eadf 0%,#f4e5cf 52%,#ead5bd 100%);
+ border-color:rgba(121,82,45,.2);
+ box-shadow:0 12px 30px rgba(60,37,18,.06);
+}
+.button-gold{
+ background:linear-gradient(115deg,#d9ad6b,#bd7946 55%,#d7b36f);
+ color:#24150d;box-shadow:0 8px 22px rgba(132,82,39,.2)
+}
+.button-gold:hover{background:linear-gradient(115deg,#e9c98e,#d18a55 55%,#e6c47e)}
+.footer{
+ background:linear-gradient(120deg,#f3eadb,#e7e9dc 55%,#f6eee2);
+}
+@media(prefers-reduced-motion:no-preference){
+ .intro-section,.products-section,.contact-section{background-size:140% 140%;animation:wbBackgroundDrift 22s ease-in-out infinite alternate}
+ @keyframes wbBackgroundDrift{from{background-position:0% 0%}to{background-position:100% 100%}}
+}
+
+
+/* Wayan Bean coffee-colour background refresh — footer intentionally unchanged */
+:root{
+  --coffee-ink:#21130d;
+  --coffee-dark:#32190f;
+  --coffee-medium:#59301c;
+  --coffee-caramel:#8a512d;
+  --coffee-latte:#c99a68;
+  --coffee-cream:#ead7bd;
+}
+html,body{background:#ead7bd;color:#2b180f}
+.site-header{
+  background:linear-gradient(110deg,rgba(49,27,17,.97),rgba(83,45,25,.96) 55%,rgba(111,65,35,.96));
+  border-bottom-color:rgba(222,184,130,.28);
+}
+.site-header .main-nav>a:not(.nav-cta){color:#f7ead8}
+.site-header .main-nav>a:not(.nav-cta):hover,
+.site-header .main-nav>a:not(.nav-cta).active{color:#e9bd7e}
+.site-header .main-nav>a:not(.nav-cta):before{
+  background:linear-gradient(90deg,#d7aa67,#f0d4a3,#a96b3b);
+}
+.site-header .menu-toggle{
+  background:linear-gradient(135deg,#f1dfc5,#c99a68);
+  border-color:rgba(255,239,215,.35);
+}
+.site-header .menu-toggle span{background:linear-gradient(90deg,#4b2818,#9a5d32)}
+.intro-section{
+  background:
+    radial-gradient(ellipse at 8% 10%,rgba(215,170,103,.24),transparent 35%),
+    radial-gradient(ellipse at 92% 88%,rgba(92,48,27,.18),transparent 36%),
+    linear-gradient(135deg,#f1e2cc 0%,#dfc19b 52%,#f5e9d8 100%);
+  color:#321b10;
+}
+.products-section{
+  background:
+    radial-gradient(ellipse at 88% 12%,rgba(211,160,98,.22),transparent 34%),
+    linear-gradient(135deg,#5a321f 0%,#75452a 48%,#3b2116 100%);
+  color:#fff4e5;
+}
+.products-section h2,.products-section h3,
+.products-section p,.products-section .section-kicker{color:#fff1df}
+.products-section .product-card{
+  background:linear-gradient(155deg,#fff8ed 0%,#ead5b8 100%);
+  color:#321b10;border:1px solid rgba(255,229,194,.32);
+}
+.products-section .product-card h3,.products-section .product-card p{color:#432719}
+.quote-band{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(191,127,69,.28),transparent 48%),
+    linear-gradient(125deg,#1e100a 0%,#482516 52%,#2c180f 100%);
+}
+.contact-section{
+  background:
+    radial-gradient(ellipse at 0% 100%,rgba(166,105,55,.2),transparent 38%),
+    radial-gradient(ellipse at 100% 0%,rgba(215,170,103,.2),transparent 34%),
+    linear-gradient(135deg,#ead6bb 0%,#f4e8d6 58%,#d7b995 100%);
+  color:#321b10;
+}
+.contact-section input,.contact-section textarea,.contact-section select{
+  background:rgba(255,250,242,.9);
+  border-color:rgba(91,53,30,.22);
+}
+.nav-cta{background:linear-gradient(115deg,#b77a45,#d6a765 52%,#8b4e2b)!important;color:#24140c!important}
+@media(max-width:900px){
+  .main-nav{
+    background:linear-gradient(145deg,#3a2014 0%,#704329 55%,#4a2a1a 100%);
+    border-color:rgba(226,185,132,.35);
+  }
+  .main-nav>a:not(.nav-cta){color:#fff0dc}
+  .main-nav>a:not(.nav-cta):hover,.main-nav>a:not(.nav-cta).active{
+    background:linear-gradient(90deg,rgba(226,185,132,.2),rgba(156,95,52,.24));
+    color:#f4c98e;
+  }
+}
+/* Preserve the original footer background exactly. */
+.site-footer{background:linear-gradient(120deg,#f3eadb,#e7e9dc 55%,#f6eee2)!important}
+
+
+/* Match navbar background to the existing footer background */
+.site-header{
+  background:linear-gradient(120deg,#f3eadb,#e7e9dc 55%,#f6eee2)!important;
+  border-bottom:1px solid rgba(91,62,39,.16);
+}
+.site-header .main-nav>a:not(.nav-cta){
+  color:#49301f;
+}
+.site-header .main-nav>a:not(.nav-cta):hover,
+.site-header .main-nav>a:not(.nav-cta).active{
+  color:#8a4a25;
+}
+.site-header .main-nav>a:not(.nav-cta):before{
+  background:linear-gradient(90deg,#315b36,#c58b43,#8b4b2c);
+}
+.site-header .menu-toggle{
+  background:linear-gradient(135deg,#fff8eb,#ead8bb);
+  border-color:rgba(120,77,39,.25);
+}
+.site-header .menu-toggle span{
+  background:linear-gradient(90deg,#315b36,#9b5b2c);
+}
+@media(max-width:900px){
+  .site-header .main-nav{
+    background:linear-gradient(120deg,#f3eadb,#e7e9dc 55%,#f6eee2);
+    border-color:rgba(120,77,39,.2);
+  }
+  .site-header .main-nav>a:not(.nav-cta){color:#49301f}
+  .site-header .main-nav>a:not(.nav-cta):hover,
+  .site-header .main-nav>a:not(.nav-cta).active{
+    color:#8a4a25;
+    background:linear-gradient(90deg,rgba(49,91,54,.12),rgba(197,139,67,.13),rgba(125,61,34,.1));
+  }
+}
+
+
+/* Interactive coffee-bean cursor and refined hover motion */
+@media (hover:hover) and (pointer:fine){
+  html,body{cursor:url("assets/wayan-bean-cursor.png") 2 2,auto}
+  a,button,[role="button"],input[type="submit"],.menu-toggle{cursor:url("assets/wayan-bean-cursor.png") 2 2,pointer}
+}
+a,button,.product-card,.social-links a,.footer-social a,.service-card,.feature-card{
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,
+             color .28s ease,background-color .28s ease,border-color .28s ease;
+}
+@media (hover:hover) and (pointer:fine){
+  .product-card:hover,.service-card:hover,.feature-card:hover{
+    transform:translateY(-7px);
+    box-shadow:0 18px 38px rgba(53,29,16,.18);
+  }
+  .product-card img{transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .4s ease}
+  .product-card:hover img{transform:scale(1.055);filter:saturate(1.12)}
+  .social-links a:hover,.footer-social a:hover{
+    transform:translateY(-4px) rotate(-5deg);
+    box-shadow:0 8px 18px rgba(75,43,23,.16);
+  }
+  .main-nav>a:hover{letter-spacing:.12em}
+  .button:hover,.btn:hover,.nav-cta:hover{transform:translateY(-3px)}
+}
+:focus-visible{outline:2px solid #b77a45;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+
+/* Hide the unused social follow-along area and add a floating back-to-top control. */
+.footer-social{display:none!important}
+.footer-main{grid-template-columns:1.3fr 1fr}
+.floating-back-to-top{position:fixed;right:25px;bottom:96px;z-index:31;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#a8753f;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.24);font:500 32px/1 "DM Sans",sans-serif;transition:transform .25s,background .25s,box-shadow .25s}
+.floating-back-to-top:hover{transform:translateY(-4px);background:#80552e;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.floating-back-to-top span{display:block;transform:translateY(-2px)}
+@media(max-width:680px){.footer-main{grid-template-columns:1fr 1fr}.floating-back-to-top{right:16px;bottom:82px;width:54px;height:54px;font-size:29px}}
+@media(prefers-reduced-motion:reduce){.floating-back-to-top{transition:none!important}}
