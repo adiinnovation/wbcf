@@ -17,7 +17,7 @@
 .service-card{transition:transform .35s ease,background .35s ease}
 .service-card:hover{transform:translateY(-5px)}
 .product-image{background:linear-gradient(135deg,#4a2d1c,#1d120c)}
-.product-image.image-unavailable:after{content:"WAYAN BEAN";position:absolute;inset:0;display:grid;place-items:center;color:#d4b17c;font:600 10px "Playfair Display",serif;letter-spacing:.18em}
+.product-image.image-unavailable:after{content:"WAYAN BEAN";position:absolute;inset:0;display:grid;place-items:center;color:#d4b17c;font:600 19px "Playfair Display",serif;letter-spacing:.18em}
 .back-to-top{display:inline-flex;align-items:center;gap:9px;color:#8b6238;font-weight:700;transition:transform .2s ease}
 .back-to-top:hover{transform:translateY(-3px)}
 .floating-whatsapp{position:fixed;right:25px;bottom:24px;z-index:30;display:flex;align-items:center;gap:12px;background:transparent;box-shadow:none;width:auto;height:auto;border-radius:0}
@@ -340,3 +340,8 @@ a,button,.product-card,.social-links a,.footer-social a,.service-card,.feature-c
 @keyframes coffeeSteamFloat{0%{opacity:0;transform:translate3d(0,12px,0) scale(.55)}22%{opacity:.55}100%{opacity:0;transform:translate3d(var(--smoke-drift),-62px,0) scale(1.75)}}
 @media(max-width:680px){.coffee-scroll-bean{max-height:30px}.coffee-scroll-smoke{width:21px;height:34px}}
 @media(prefers-reduced-motion:reduce){.coffee-scroll-trail{display:none!important}}
+
+/* Updated navbar logo: complete Wayan Bean emblem and wordmark. */
+.brand img{width:174px;height:82px;object-fit:contain;display:block;image-rendering:auto}
+@media(max-width:900px){.brand img{width:160px;height:76px}}
+@media(max-width:680px){.brand img{width:145px;height:62px}}
