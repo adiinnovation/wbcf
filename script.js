@@ -4,32 +4,32 @@
 */
 const PRODUCTS = [
   {
-    id: "arabica",
-    name: "Arabica Coffee Beans",
-    category: "Featured selection",
-    description: "A well-loved coffee variety known for its balanced character and inviting aroma. Contact us for origin, grade and availability details.",
-    image: "https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=900&q=85",
+    id: "premium-coffee-beans",
+    name: "Premium Coffee Beans",
+    category: "Coffee bean selection",
+    description: "Carefully selected coffee beans for businesses seeking quality, consistency and dependable supply. Contact us for specifications and availability.",
+    image: "assets/coffee-beans-premium.webp",
     tag: "01 / Coffee"
   },
   {
-    id: "robusta",
-    name: "Robusta Coffee Beans",
-    category: "Featured selection",
-    description: "A bold coffee bean choice valued for its strong profile. Ask our team about specifications and suitable supply options.",
-    image: "https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?auto=format&fit=crop&w=900&q=85",
+    id: "selected-coffee-beans",
+    name: "Selected Coffee Beans",
+    category: "Coffee bean selection",
+    description: "A carefully presented selection of coffee beans for wholesale buyers and business partners. Ask our team about sourcing and supply options.",
+    image: "assets/coffee-beans-selection.webp",
     tag: "02 / Coffee"
   },
   {
-    id: "green-coffee",
-    name: "Green Coffee Beans",
-    category: "Featured selection",
-    description: "Unroasted coffee beans for buyers and businesses looking for green coffee sourcing and procurement opportunities.",
-    image: "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=85",
+    id: "coffee-bean-collection",
+    name: "Coffee Bean Collection",
+    category: "Coffee bean selection",
+    description: "Explore coffee bean sourcing options for your business. Contact Wayan Bean for product details, specifications and current availability.",
+    image: "assets/coffee-beans-collection.webp",
     tag: "03 / Coffee"
   }
 ];
 
-const WHATSAPP_NUMBER = "8589900277";
+const WHATSAPP_NUMBER = "918589900277";
 
 function openWhatsApp(message) {
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
