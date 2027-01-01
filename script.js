@@ -29,7 +29,7 @@ const PRODUCTS = [
   }
 ];
 
-const WHATSAPP_NUMBER = "918589900277";
+const WHATSAPP_NUMBER = "971557164469";
 
 function openWhatsApp(message) {
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
